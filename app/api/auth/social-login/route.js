@@ -33,7 +33,7 @@ export async function POST(request) {
           conversations_limit: 50,
           bot_name:            'Assistant',
           ai_provider:         'claude',
-          ai_model:            'claude-sonnet-4-5',
+          ai_model:            'claude-sonnet-5-5',
           alert_email:         email,
         })
         .select('*')

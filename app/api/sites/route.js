@@ -67,7 +67,7 @@ export async function POST(request) {
       site_label:          label.trim(),
       bot_name:            root.bot_name || 'Assistant',
       ai_provider:         root.ai_provider || 'claude',
-      ai_model:            root.ai_model || 'claude-sonnet-4-5',
+      ai_model:            root.ai_model || 'claude-sonnet-5-5',
       alert_email:         root.alert_email || root.email,
       conversations_used:  0,
       conversations_limit: 999999,

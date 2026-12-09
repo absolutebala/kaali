@@ -3,6 +3,7 @@ import { supabaseAdmin } from '@/lib/supabase'
 import { requireAuth }   from '@/lib/auth'
 import { sendHandoffAlert } from '@/lib/email'
 import { decryptKey }       from '@/lib/auth'
+import { normalizeModel } from '@/lib/ai'
 
 export async function OPTIONS() { return new NextResponse(null, { status: 204 }) }
 
@@ -89,7 +90,7 @@ export async function POST(request) {
         const res = await fetch('https://api.anthropic.com/v1/messages', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-          body: JSON.stringify({ model: tenantData?.ai_model || 'claude-haiku-4-5-20251001', max_tokens: 200, messages: [{ role: 'user', content: summaryPrompt }] })
+          body: JSON.stringify({ model: normalizeModel(tenantData?.ai_model || 'claude-haiku-4-5-20251001'), max_tokens: 200, messages: [{ role: 'user', content: summaryPrompt }] })
         })
         const d = await res.json()
         summary = d.content?.[0]?.text || ''
@@ -182,7 +183,7 @@ export async function POST(request) {
         const res = await fetch('https://api.anthropic.com/v1/messages', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-          body: JSON.stringify({ model: tenantData?.ai_model || 'claude-haiku-4-5-20251001', max_tokens: 150, messages: [{ role: 'user', content: summaryPrompt }] })
+          body: JSON.stringify({ model: normalizeModel(tenantData?.ai_model || 'claude-haiku-4-5-20251001'), max_tokens: 150, messages: [{ role: 'user', content: summaryPrompt }] })
         })
         const d = await res.json(); summary = d.content?.[0]?.text || summary
       } else if (apiKey && tenantData?.ai_provider === 'chatgpt') {

@@ -181,7 +181,7 @@ export async function POST(request) {
           ...tenant,
           api_key_enc:  ps.global_api_key,  // already plain text — stored by admin
           ai_provider:  ps.global_provider || 'claude',
-          ai_model:     ps.global_model    || 'claude-sonnet-4-5',
+          ai_model:     ps.global_model    || 'claude-sonnet-5-5',
           _usingGlobalKey: true,
         }
       }

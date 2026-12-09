@@ -12,7 +12,7 @@ export default function SASettingsPage() {
   const [uploading, setUploading]       = useState(false)
   const [globalKey, setGlobalKey]       = useState('')
   const [globalProvider, setGlobalProvider] = useState('claude')
-  const [globalModel, setGlobalModel]   = useState('claude-sonnet-4-5')
+  const [globalModel, setGlobalModel]   = useState('claude-sonnet-5-5')
   const [hasGlobalKey, setHasGlobalKey] = useState(false)
   const [globalSaving, setGlobalSaving] = useState(false)
   const [globalMsg, setGlobalMsg]       = useState('')
@@ -161,7 +161,7 @@ export default function SASettingsPage() {
             <label style={{ fontSize:11, color:'var(--tm)', display:'block', marginBottom:6 }}>Model</label>
             <select className="form-input" value={globalModel} onChange={e=>setGlobalModel(e.target.value)} style={{ appearance:'none' }}>
               {globalProvider === 'claude'
-                ? <><option value="claude-sonnet-4-5">Claude Sonnet 4.5</option><option value="claude-haiku-4-5">Claude Haiku 4.5</option></>
+                ? <><option value="claude-sonnet-5-5">Claude Sonnet 5.5</option><option value="claude-haiku-4-5">Claude Haiku 4.5</option></>
                 : <><option value="gpt-4o-mini">GPT-4o Mini</option><option value="gpt-4o">GPT-4o</option></>
               }
             </select>
