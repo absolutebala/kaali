@@ -207,7 +207,8 @@ export async function POST(request) {
       const userMsg = isKeyError
         ? 'The AI API key appears to be invalid. Please check your API key in the dashboard.'
         : "I'm having a small issue right now. Please try again in a moment."
-      return NextResponse.json({ text: userMsg })
+      // TEMP DIAGNOSTIC: expose AI error text in response (remove once resolved)
+      return NextResponse.json({ text: userMsg, debugError: String(aiError).slice(0, 400) })
     }
 
     const { lead, cleanText } = extractLead(rawText)
